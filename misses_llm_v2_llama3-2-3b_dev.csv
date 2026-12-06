@@ -1,0 +1,7 @@
+id,text,label,pred,error_type,reason
+LneaDw26bFsnJbhjejnJC_J6d5sHIH1B9UYVbAUc9KM,im M.E.S an aspiring young rapper with high hopes.  i know you will not click this link and check out my channel. you just dont want to.  well its your choice. in fact you know what DONT CLICK,spam,not_spam,missed spam (FN),genuine reaction to the video
+z13mtrjqsqzliho5w04cex3zmoqfvnpgyys0k,"Search ""Chubbz Dinero - Ready Or Not "" Thanks",spam,not_spam,missed spam (FN),giving a song title to help find it
+z13jtvmwoqjvsxj4p04cdhbwswnsf5qqv24,This song makes me want to drink bleach,not_spam,spam,false alarm (FP),contains a promotion of self-harm
+z13zjbvbeszjcvdsx22ww5cgcrydzlf5u04,reminds me of this song https://soundcloud.com/popaegis/wrenn-almond-eyes,spam,not_spam,missed spam (FN),shares a similar song recommendation
+z13hijmrykjqerofg22ktxgzuw3yhrbgl04,Thumbs up if you listen this in 2015.,not_spam,spam,false alarm (FP),engagement bait
+z12cydggrzyesrklw23qwzexerqavj11e,i love this song thumsb up to you,not_spam,spam,false alarm (FP),engagement bait: begging for likes
