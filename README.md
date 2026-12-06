@@ -63,6 +63,6 @@ This is an experimental classification project, not a production YouTube enforce
 
 ## Author
 
-Independent AI-Assisted Project Developer
-
-Hyderabad, India
+Author: Srikanth Gunji
+Role: Independent AI-Assisted Project Developer
+Location: Hyderabad, India
