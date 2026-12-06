@@ -1,68 +1,59 @@
-# YouTube Trust & Safety – LLM-Assisted Spam Detection
+# YouTube Trust & Safety — LLM-Assisted Spam Detection
 
-## Project Overview
+An experimental YouTube comment spam-classification project using a local LLM (Llama 3.2 3B via Ollama), prompt engineering, and classical machine-learning baselines.
 
-An AI-assisted content enforcement project designed to identify spam and promotional comments on YouTube.
+## Project overview
 
-The project evaluates Llama 3.2 3B using iterative prompt engineering and compares its classification performance against rule-based detection and TF-IDF with Logistic Regression.
+The Colab workflow describes:
+- Running Llama 3.2 3B locally through Ollama
+- Comparing two prompt versions (V1 and V2)
+- Evaluating rule-based and TF-IDF + Logistic Regression baselines
+- Reviewing false positives and false negatives
+- Reporting precision, recall, F1-score, accuracy, and unusable LLM replies
 
-## Objectives
+## Evaluation results
 
-- Detect spam and promotional YouTube comments.
-- Distinguish genuine audience engagement from unwanted promotion.
-- Improve classification through prompt engineering.
-- Evaluate precision, recall, F1-score and accuracy.
-- Analyze false positives and false negatives.
+Evaluation split: 300 samples. Values below are taken from `results/results.md`.
 
-## Technology Stack
-
-- Python
-- Google Colab
-- Llama 3.2 3B
-- Large Language Models (LLMs)
-- Prompt Engineering
-- Scikit-learn
-- TF-IDF
-- Logistic Regression
-- Pandas
-
-## Evaluation Results
-
-Evaluation dataset: 300 samples.
-
-| Model | Precision | Recall | F1 | Accuracy |
+| Model | Precision | Recall | F1-score | Accuracy |
 |---|---:|---:|---:|---:|
-| LLM V2 – Llama 3.2 3B | 95.1% | 91.3% | 93.2% | 93.3% |
-| Rules Baseline | 97.8% | 89.3% | 93.4% | 93.7% |
+| Llama 3.2 3B — Prompt V2 | 95.1% | 91.3% | 93.2% | 93.3% |
+| Rules baseline | 97.8% | 89.3% | 93.4% | 93.7% |
 | TF-IDF + Logistic Regression | 98.6% | 91.3% | 94.8% | 95.0% |
 
-## LLM Prompt Engineering
+The V1 development run (100 samples) achieved 86.4% F1 and 88.0% accuracy. The V2 development run (100 samples) achieved 94.0% F1 and 94.0% accuracy. See the detailed metrics file for confusion-matrix counts.
 
-Two prompt versions were developed:
+## Repository structure
 
-- V1: Basic spam classification.
-- V2: Detailed content-enforcement instructions covering promotional content, engagement bait, suspicious links, copy-paste comments and mixed promotional content.
+```text
+.
+├── notebooks/
+│   └── spam_classifier_colab.ipynb
+├── src/
+│   └── prompts.py
+├── results/
+│   ├── results.md
+│   └── misses_*.csv
+└── predictions/
+    └── *.csv
+```
 
-## Key Findings
+## Important reproducibility note
 
-- LLM V2 achieved 93.2% F1-score on the evaluation set.
-- The TF-IDF + Logistic Regression baseline achieved the highest F1-score of 94.8%.
-- LLM V2 produced zero unusable responses across its 300 evaluation samples.
-- Error analysis was conducted to examine false positives and false negatives.
+The uploaded Colab notebook expects a separate archive named `yt-comment-abuse-llm.zip`. That archive supplies the project implementation (including scripts under `src/`, tests, and data) used by the notebook. It was not included with the uploaded notebook and results archive, so this repository currently contains the notebook, prompt file, and saved evaluation artifacts, but not the complete runnable source project.
 
-## Project Structure
+To make the project fully reproducible, add the original `yt-comment-abuse-llm.zip` contents (or the underlying source files and permitted dataset) before presenting this repository as a complete implementation. Do not claim that the notebook runs from this repository alone.
 
-- `notebooks/` – Google Colab implementation.
-- `src/` – LLM prompts.
-- `results/` – Evaluation metrics.
-- `predictions/` – Model predictions.
+## Running
+
+The notebook is designed for Google Colab. It instructs users to select a T4 GPU runtime, upload `yt-comment-abuse-llm.zip`, install Ollama, pull `llama3.2:3b`, and execute the workflow from top to bottom. See the notebook for the exact commands.
 
 ## Limitations
 
-This is an experimental classification project, not a production YouTube enforcement system. Results depend on the evaluated dataset and experimental setup.
+- This is an experimental classification/evaluation project, not a production YouTube moderation or enforcement system.
+- Results reflect the supplied evaluation split and should not be generalized beyond it without further testing.
+- Review dataset licensing and privacy before publishing any underlying comment data.
 
 ## Author
 
-Author: Srikanth Gunji
-Role: Independent AI-Assisted Project Developer
-Location: Hyderabad, India
+Independent AI-Assisted Project Developer
