@@ -1,5 +1,19 @@
-# Source implementation
+## Source Implementation
 
-`prompts.py` contains the prompt definitions supplied in the results archive.
+The repository includes the Python source implementation used in the Google Colab experiment.
 
-The Colab notebook references additional runtime scripts (`prepare_data.py`, `baseline_rules.py`, `tfidf_reference.py`, `llm_classify.py`, `evaluate.py`) and tests that were not present in the uploaded files. Add those original files from `yt-comment-abuse-llm.zip` to make this repository reproducible. Do not create substitute scripts and present them as the original implementation.
+### Core Implementation
+
+| File | Purpose |
+|---|---|
+| `prepare_data.py` | Data preparation |
+| `baseline_rules.py` | Rule-based spam classification |
+| `tfidf_reference.py` | TF-IDF and Logistic Regression baseline |
+| `llm_classify.py` | LLM-based classification |
+| `evaluate.py` | Model evaluation |
+| `prompts.py` | LLM prompt definitions |
+| `test_pipeline.py` | Pipeline tests |
+
+The `spam_classifier_colab.ipynb` notebook documents the experimental workflow.
+
+Evaluation metrics, model predictions, and misclassification outputs are included in the repository.
